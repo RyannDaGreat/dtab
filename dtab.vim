@@ -3,7 +3,7 @@
 " after `syntax on`.
 "
 " Object keys purple, leaf keys cyan, leaf values blue, comments (entries starting with a space) as
-" Comment. Errors: characters a key may not contain (letters, digits, _ . - / only), and a comma with no
+" Comment. Errors: characters a key may not contain (letters, digits, _ . - / ? only), and a comma with no
 " key on one side, except a lone comma: an anonymous list entry. Trailing tabs are harmless separators.
 " A leaf with lines indented under it is a multiline string: the key yellow, the leaf's text (a tag for
 " editors) orange, and the lines colored as text, or by the tagged language's own syntax file (sql, python,
@@ -216,7 +216,7 @@ endfunction
 " What the Tab key inserts inside a multiline string: code indents with spaces; tabs are dtab structure.
 let s:block_indent = '    '
 " Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
-let s:key_punctuation = '_.-/'
+let s:key_punctuation = '_.-/?'
 " A key list: non-blank characters, where a comma may be followed by spaces, then tabs or line breaks, before
 " the next non-blank. Any character goes in; dtabBadKey and dtabBadComma flag the wrong ones. Only the commas
 " divide the list, so it matches in one way: were `a,b,c` divisible anywhere, vim's backtracking engine would

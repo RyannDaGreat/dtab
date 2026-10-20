@@ -29,7 +29,7 @@ dtab FILE.dtab    # prints the tree as JSON, or the error with its line number (
   comma, so `a, b`, and `a,` at the end of a line with `b` on the next, are the same list. A key must
   follow the comma: a comment cannot stand there. A lone comma is not a continuation.
 - An entry that starts with a space is a comment.
-- A named key is a run of letters, digits, `_`, `.`, `-` and `/`. Anything else is an error, with the line number.
+- A named key is a run of letters, digits, `_`, `.`, `-`, `/` and `?`. Anything else is an error, with the line number.
 - When the last non-comment entry is a leaf, deeper lines replace its value with a multiline string.
   Earlier entries keep their values. The body is verbatim from one tab past the header line's leading
   indentation. The leaf's text (`sql`, `python`, `txt`, or nothing) is an editor tag, not part of the value.

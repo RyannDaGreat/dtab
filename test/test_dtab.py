@@ -16,7 +16,7 @@ Checks:
      whitespace after a comma in a key (comma_whitespace.dtab), and anonymous list entries (lists.dtab).
      String/container replacements and mixed named/anonymous keys are errors.
   4. parse(stringify(parse(text))) == parse(text) for every sample.
-  5. The key rule (letters, digits, _ . -): bad keys are rejected with a line number in parse and in
+  5. The key rule (letters, digits, _ . - / ?): bad keys are rejected with a line number in parse and in
      stringify, and the Python and JS character classes agree on a set of Unicode probes. Whitespace after
      a comma in a key (`a, b`, `a,` continued on the next line): both parsers give the same tree or error.
   6. node test/test_dtab.js.
@@ -148,8 +148,8 @@ def test_key_rule():
     ]:
         raises_value_error(lambda: dtab.parse(text), *fragments)
     assert dtab.parse("a sql\nb 1\nc \n\tline\n\t\ttabbed\nd any tag at all\n\ttext") == {"a": "sql", "b": "1", "c": "line\n\ttabbed", "d": "text"}, "a leaf is a leaf until lines follow; then its text is the tag and the lines, verbatim past one tab, the value"
-    assert dtab.parse("123aa 1\nfile.json 2\nfile-thing.json 3\n123.json-yaml 4\nitems 5\n_p 6\ncafé 7\n-x 8\nassets/logo.png 9\n/ 10") == {
-        "123aa": "1", "file.json": "2", "file-thing.json": "3", "123.json-yaml": "4", "items": "5", "_p": "6", "café": "7", "-x": "8", "assets/logo.png": "9", "/": "10"}
+    assert dtab.parse("123aa 1\nfile.json 2\nfile-thing.json 3\n123.json-yaml 4\nitems 5\n_p 6\ncafé 7\n-x 8\nassets/logo.png 9\n/ 10\nready? 11\n? 12") == {
+        "123aa": "1", "file.json": "2", "file-thing.json": "3", "123.json-yaml": "4", "items": "5", "_p": "6", "café": "7", "-x": "8", "assets/logo.png": "9", "/": "10", "ready?": "11", "?": "12"}
     for tree in [{"a b": "1"}, {"a,b": "1"}, {"a|b": "1"}, {"": "1"}, {",": "1"}]:
         raises_value_error(lambda: dtab.stringify(tree), "dtab")
     for tree in [[], {"a": []}, [[]]]:

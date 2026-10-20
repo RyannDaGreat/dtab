@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-KEY_PUNCTUATION = "_.-/"  # Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
+KEY_PUNCTUATION = "_.-/?"  # Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
 KEY = r"[\p{L}\p{N}" + re.escape(KEY_PUNCTUATION) + "]+"  # \p{L}\p{N}: what Python's \w matches
 NAMED_KEYS = KEY + "(?:, *\\t*" + KEY + ")*"  # a,b comma keys; whitespace may follow each comma
 KEYS = "(?:,|" + NAMED_KEYS + ")"  # a lone comma is an anonymous entry, never a continuation

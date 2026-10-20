@@ -27,7 +27,7 @@
  *     The body starts one tab past the header line's leading tabs and is verbatim from there, tabs included
  *     (the only way to put a tab in a value). Earlier entries keep their values. The leaf's own text is a
  *     tag for editors, `sql` or `python` or `txt` or nothing, not part of the value.
- *   - Named keys are one or more letters, digits, or KEY_PUNCTUATION (`_.-/`), so `file.json`, `a/b` and `123aa` are keys. Keys that
+ *   - Named keys are one or more letters, digits, or KEY_PUNCTUATION (`_.-/?`), so `file.json`, `a/b`, `ready?` and `123aa` are keys. Keys that
  *     are also identifiers work as attributes (config.deltas.l1). Every leaf is a string.
  *
  * One parsing pass, one stack, then linear list conversion. O(total characters). Same algorithm and API as dtab.py.
@@ -37,7 +37,7 @@
 
 const KEY_SEPARATOR = ','  // a,b writes the same value under each key
 const TEXT_TAG = 'txt'     // the tag stringify gives a multiline string; any single word is a tag, editors color the ones they know
-const KEY_PUNCTUATION = '_.-/'   // Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
+const KEY_PUNCTUATION = '_.-/?'  // Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
 const KEY_RULE = 'keys may contain only letters, digits and ' + [...KEY_PUNCTUATION].join(' ')
 const COMMA_RULE = 'a comma needs a key on both sides; a comment does not count'
 const KEY = new RegExp('^[\\p{L}\\p{N}' + KEY_PUNCTUATION.replace(/[\]\\^-]/g, '\\$&') + ']+$', 'u')  // letters, digits (as Python's \w) and the punctuation; the rest is reserved for syntax
@@ -60,7 +60,7 @@ const DANGLING = /(?:^|\t)[^\t ]+,\n*$/  // a key list ending in a comma: it goe
  * @example parse('A\tB\tcode py\n\tSome Code Here')       // {A: {B: {code: 'Some Code Here'}}}
  * @example parse('A\tB\t\n\tcode py\n\t\tSome Code Here') // {A: {B: {code: 'Some Code Here'}}}
  * @example parse('a\tb 1\nfile.json\tsize 2\n123aa 3')   // {a: {b: '1'}, 'file.json': {size: '2'}, '123aa': '3'}
- * @example parse('a\tb 1\nc|d\te 2')              // throws: dtab line 2: invalid key "c|d": keys may contain only letters, digits and _ . - /
+ * @example parse('a\tb 1\nc|d\te 2')              // throws: dtab line 2: invalid key "c|d": keys may contain only letters, digits and _ . - / ?
  * @example parse('hello big world\n\tkey value')   // {hello: 'key value'}
  * @example parse('hello world\tmoose meat\n\tworld happy')   // {hello: 'world', moose: 'world happy'}
  * @example parse('x, y 1\nservers\talpha,\n\tbeta,\tgamma\tport 80')
@@ -315,7 +315,7 @@ function toggleComments(lines, selections) {
  *
  * @example keyNames('l1,l2', 1, true)           // ['l1', 'l2']
  * @example keyNames('file-thing.json', null, false) // ['file-thing.json']
- * @example keyNames('a,b', null, false)          // throws: dtab: invalid key "a,b": keys may contain only letters, digits and _ . - /
+ * @example keyNames('a,b', null, false)          // throws: dtab: invalid key "a,b": keys may contain only letters, digits and _ . - / ?
  * @example keyNames('a,,b', 3, true)             // throws: dtab line 3: invalid key "a,,b": a comma needs a key on both sides; a comment does not count
  */
 function keyNames(key, lineNumber, allowCommas) {

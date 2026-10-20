@@ -26,7 +26,7 @@ Rules:
     The body starts one tab past the header line's leading tabs and is verbatim from there, tabs included
     (the only way to put a tab in a value). Earlier entries keep their values. The leaf's own text is a
     tag for editors, `sql` or `python` or `txt` or nothing, not part of the value.
-  - Named keys are one or more letters, digits, or KEY_PUNCTUATION (`_.-/`), so `file.json`, `a/b` and `123aa` are keys. Keys that
+  - Named keys are one or more letters, digits, or KEY_PUNCTUATION (`_.-/?`), so `file.json`, `a/b`, `ready?` and `123aa` are keys. Keys that
     are also Python identifiers work as attributes (config.deltas.l1). Every leaf is a string.
 
 One parsing pass, one stack, then linear list conversion. O(total characters).
@@ -40,7 +40,7 @@ __version__ = "0.5.8"  # SEMANTIC BINDING: dtab-version (also package.json "vers
 
 KEY_SEPARATOR = ","  # a,b writes the same value under each key
 TEXT_TAG = "txt"  # the tag stringify gives a multiline string; any single word is a tag, editors color the ones they know
-KEY_PUNCTUATION = "_.-/"  # Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
+KEY_PUNCTUATION = "_.-/?"  # Allowed in keys besides letters and digits. SEMANTIC BINDING: dtab-key-punctuation
 KEY_RULE = "keys may contain only letters, digits and " + " ".join(KEY_PUNCTUATION)
 COMMA_RULE = "a comma needs a key on both sides; a comment does not count"
 _TAB_RUN = re.compile(r"\t+")  # Several tabs in a row are one separator, so columns can be aligned
@@ -80,7 +80,7 @@ def parse(text):
         {'a': {'b': '1'}, 'file.json': {'size': '2'}, '123aa': '3'}
         >>> parse('a\\tb 1\\nc|d\\te 2')
         Traceback (most recent call last):
-        ValueError: dtab line 2: invalid key 'c|d': keys may contain only letters, digits and _ . - /
+        ValueError: dtab line 2: invalid key 'c|d': keys may contain only letters, digits and _ . - / ?
         >>> parse('hello big world\\n\\tkey value')
         {'hello': 'key value'}
         >>> parse('hello world\\tmoose meat\\n\\tworld happy')
@@ -295,7 +295,7 @@ def _key_names(key, line_number, allow_commas):
         (['l1', 'l2'], ['file-thing.json'])
         >>> _key_names('a,b', None, False)
         Traceback (most recent call last):
-        ValueError: dtab: invalid key 'a,b': keys may contain only letters, digits and _ . - /
+        ValueError: dtab: invalid key 'a,b': keys may contain only letters, digits and _ . - / ?
         >>> _key_names('a,,b', 3, True)
         Traceback (most recent call last):
         ValueError: dtab line 3: invalid key 'a,,b': a comma needs a key on both sides; a comment does not count

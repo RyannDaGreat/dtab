@@ -71,8 +71,8 @@ function testKeyRule() {
         ['"quoted" 1', 'invalid key "\\"quoted\\""'],
     ])
         assert.throws(() => dtab.parse(text), error => error.message.includes(fragment), text)
-    assert.deepStrictEqual(dtab.parse('123aa 1\nfile.json 2\nfile-thing.json 3\n123.json-yaml 4\nitems 5\n_p 6\ncafé 7\n-x 8'),
-        {'123aa': '1', 'file.json': '2', 'file-thing.json': '3', '123.json-yaml': '4', items: '5', _p: '6', café: '7', '-x': '8'})
+    assert.deepStrictEqual(dtab.parse('123aa 1\nfile.json 2\nfile-thing.json 3\n123.json-yaml 4\nitems 5\n_p 6\ncafé 7\n-x 8\nready? 9'),
+        {'123aa': '1', 'file.json': '2', 'file-thing.json': '3', '123.json-yaml': '4', items: '5', _p: '6', café: '7', '-x': '8', 'ready?': '9'})
     for (const tree of [{'a b': '1'}, {'a,b': '1'}, {'a|b': '1'}, {'': '1'}, {',': '1'}])
         assert.throws(() => dtab.stringify(tree), /dtab/)
     for (const tree of [[], {a: []}, [[]]])

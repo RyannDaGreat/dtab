@@ -199,7 +199,7 @@ const CLOSED_KEYS = '(?:,|' + KEYS + '(?<!,))'   // lone comma is complete, not 
 
 /**
  * Pure function. The CodeMirror token class for one dtab entry (the text between tabs).
- * A key part with a character outside the bag (letters, digits, _ . - /) is flagged, and so is a comma with
+ * A key part with a character outside the bag (letters, digits, _ . - / ?) is flagged, and so is a comma with
  * no key on one side; the whitespace a comma allows after it is fine.
  *
  * @param {string} key - the entry's key (text before its value's space, or the whole entry)

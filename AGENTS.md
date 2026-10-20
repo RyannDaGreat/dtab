@@ -17,7 +17,7 @@ JavaScript YAML conversion lives in `tools.js`, using `dtab.parseWithSource()` r
 
 Colors live in three places and change together: `dtab.vim`, `docs/index.html` (`:root` vars), `vscode/package.json` (`tokenColorCustomizations`).
 
-Key punctuation (`_.-/`, the characters allowed in keys besides letters and digits) lives in five places and changes together: `dtab.py`, `dtab.js`, `dtab.vim`, `vscode/make_grammar.py` (then run it to regenerate the grammar), and the key rule bullet of `skills/dtab/SKILL.md`.
+Key punctuation (`_.-/?`, the characters allowed in keys besides letters and digits) lives in five places and changes together: `dtab.py`, `dtab.js`, `dtab.vim`, `vscode/make_grammar.py` (then run it to regenerate the grammar), and the key rule bullet of `skills/dtab/SKILL.md`.
 
 The rules are stated in prose in five places and change together: the README (Rules, Multiline strings), the docstring at the top of `dtab.py`, the header comment of `dtab.js`, the demo's starting document in `docs/index.html` (`EXAMPLE`), and `skills/dtab/SKILL.md`. A syntax change also means new samples in `test/samples/` and, in the skill, an example pair showing it: the tests parse every ```dtab fence in the skill and compare it with the ```json fence after it, in Python and in JS, so the skill's examples cannot drift from the parsers.
 
