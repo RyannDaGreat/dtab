@@ -6,11 +6,12 @@
 
 <p align="center"><sub>Logo made with <a href="https://github.com/RyannDaGreat/SvelteLib">PowerRP</a>. <a href="https://ryanndagreat.github.io/SvelteLib/?repo=RyannDaGreat/dtab">Open it in PowerRP</a> to edit it (source: <code>assets/doc.json</code>).</sub></p>
 
+<h3 align="center"><a href="https://ryanndagreat.github.io/DeltaTabDemo/">View the Tutorial</a></h3>
+
 # dtab
 
 **Delta Tab.** Config files made of tab-separated paths. One line is one path into a tree, and later lines are deltas on top of earlier ones.
 [Try it in your browser](https://ryanndagreat.github.io/dtab/): dtab on the left, JSON or formatting-aware YAML on the right.
-[Animated tutorial](https://ryanndagreat.github.io/DeltaTabDemo/): the language taught slide by slide, with live JSON, YAML, TOML and a 3D scene.
 
 ```
 objects	l1,l2 light
