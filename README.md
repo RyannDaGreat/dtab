@@ -10,6 +10,7 @@
 
 **Delta Tab.** Config files made of tab-separated paths. One line is one path into a tree, and later lines are deltas on top of earlier ones.
 [Try it in your browser](https://ryanndagreat.github.io/dtab/): dtab on the left, JSON or formatting-aware YAML on the right.
+[Animated tutorial](https://ryanndagreat.github.io/DeltaTabDemo/): the language taught slide by slide, with live JSON, YAML, TOML and a 3D scene.
 
 ```
 objects	l1,l2 light
