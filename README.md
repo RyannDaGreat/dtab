@@ -149,7 +149,8 @@ Commenting works the same in Vim (`gcc`, `gc` with a motion, `gc` on a visual se
 - Command line: `dtab scene.dtab` prints the tree as JSON.
 - JavaScript `parseWithSource(text)` returns `{value, entries}`: the same parsed data plus original UTF-16 ranges, final paths, comments, and blank lines for source-aware tools. It uses the same parser, not a separate grammar.
 
-## JavaScript supporting tools: YAML
+<details>
+<summary><b>JavaScript supporting tools: YAML</b></summary>
 
 ```javascript
 const {toYAML} = require('deltatab/tools')
@@ -178,3 +179,5 @@ console.log(dtabTools.toYAML('port 19677'))
 ```
 
 Conversion errors are reported, not replaced with a comment-free dump. Generated YAML is checked against the parsed DTAB data after recovering every scalar leaf with JavaScript `String()`, before it is returned.
+
+</details>
